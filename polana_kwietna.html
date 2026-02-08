@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="StyleSheet.css">
+    <title>Domek Janosik</title>
+    <meta name="keywords" content="Domek Łąka Kwietna" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Przytulne domki w górach dla całej rodziny – idealne na wakacje, weekend lub ferie. Komfortowe warunki, piękne widoki i bliskość natury. Zarezerwuj swój pobyt już dziś.">
+    <meta name="robots" content="index, follow">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+    <link href='https://fonts.googleapis.com/css?family=Sofia' rel='stylesheet'>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almendra+Display&family=Pirata+One&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+    <div><p class="Upper_area">Domek Łąka Kwietna</p></div>
+    <div class="reservation">
+        Zdecydowali się Państwo? Zarezerwuj swój pobyt już dzisiaj
+        <br/><a href="https://www.booking.com/hotel/pl/domki-na-jedrzejowkach-kwietna-laka.pl.html?label=gen173nr-10CAEoggI46AdIM1gEaLYBiAEBmAEzuAEXyAEM2AED6AEB-AEBiAIBqAIBuALbu43FBsACAdICJDhlOGFjOTJkLTNkMTUtNGYwYy1iYmNlLWM5N2Y5YjQyZTY5NdgCAeACAQ&sid=74aac182d26d137f9033715d3392afbc&aid=304142&ucfs=1&dest_id=-503603&dest_type=city&group_adults=2&no_rooms=1&group_children=0&srpvid=bd40788daf6100c0&srepoch=1755536978&atlas_src=sr_iw_title"><button class="reservation offer">Zarezerwuj</button></a>
+    </div>
+    <h2 class="galeria">Galeria</h2>
+
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <button id="prevBtn" class="lightbox-nav">&#10094;</button> <!-- ← -->
+        <img id="lightbox-img" src="">
+        <button id="nextBtn" class="lightbox-nav">&#10095;</button> <!-- → -->
+    </div>
+
+    <div class="galeria">
+        <img class="img-click" src="carousell/g/offer/1.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/2.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/3.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/4.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/5.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/6.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/7.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/8.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/9.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/10.jpg" alt="">
+        <img style="height:10em;" class="img-click" src="carousell/g/offer/11.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/12.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/13.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/14.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/15.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/16.jpg" alt="">
+        <img style="height:10em;" class="img-click" src="carousell/g/offer/17.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/19.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/20.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/21.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/22.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/23.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/24.jpg" alt="">
+        <img style="height:10em;" class="img-click" src="carousell/g/offer/25.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/26.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/27.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/28.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/29.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/30.jpg" alt="">
+        <img class="img-click" src="carousell/g/offer/32.jpg" alt="">
+
+
+
+
+    </div>
+</body>
+</html>
+<script>
+    const images = document.querySelectorAll(".img-click");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const closeBtn = document.querySelector(".lightbox-close");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    let currentIndex = 0;
+
+    function showImage(index) {
+        if (index < 0) index = images.length - 1;
+        if (index >= images.length) index = 0;
+        lightboxImg.src = images[index].src;
+        currentIndex = index;
+    }
+
+    images.forEach((img, index) => {
+        img.addEventListener("click", () => {
+            lightbox.style.display = "flex";
+            showImage(index);
+        });
+    });
+
+    closeBtn.addEventListener("click", () => {
+        lightbox.style.display = "none";
+        lightboxImg.src = "";
+    });
+
+    prevBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showImage(currentIndex - 1);
+    });
+
+    nextBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showImage(currentIndex + 1);
+    });
+
+    lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) {
+            lightbox.style.display = "none";
+            lightboxImg.src = "";
+        }
+    });
+
+    // obsługa strzałek klawiatury
+    document.addEventListener("keydown", (e) => {
+        if (lightbox.style.display === "flex") {
+            if (e.key === "ArrowRight") showImage(currentIndex + 1);
+            if (e.key === "ArrowLeft") showImage(currentIndex - 1);
+            if (e.key === "Escape") {
+                lightbox.style.display = "none";
+                lightboxImg.src = "";
+            }
+        }
+    });
+</script>

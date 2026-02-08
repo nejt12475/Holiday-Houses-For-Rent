@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="windows-1250" />
+    <link rel="stylesheet" href="StyleSheet.css">
+    <title>Domki Łąka Kwietna</title>
+    <meta name="keywords" content="Domek Janosik" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Przytulne domki w górach dla całej rodziny – idealne na wakacje, weekend lub ferie. Komfortowe warunki, piękne widoki i bliskość natury. Zarezerwuj swój pobyt już dziś.">
+    <meta name="robots" content="index, follow">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+    <link href='https://fonts.googleapis.com/css?family=Sofia' rel='stylesheet'>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almendra+Display&family=Pirata+One&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <div><p class="Upper_area">Domek Janosik</p></div>
+    <div class="reservation">
+        Zdecydowali się Państwo? Zarezerwuj swój pobyt już dzisiaj
+        <br/><a href="https://www.booking.com/hotel/pl/domki-na-jedrzejowkach-janosik.pl.html?aid=304142&label=gen173nr-10CAsotgFCHmRvbWtpLW5hLWplZHJ6ZWpvd2thY2gtamFub3Npa0gzWARotgGIAQGYATO4ARfIAQzYAQPoAQH4AQGIAgGoAgG4AqfWosUGwAIB0gIkYTI4ZDQxNWEtNDI1YS00NDk2LWEyMmYtMDNmN2QxYzI0YmY52AIB4AIB&sid=37a9fc8e7b5e923d2e939826ad971184&dest_id=14785821&dest_type=hotel&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1755884364&srpvid=8df87c22cfc207c6&type=total&ucfs=1&"><button class="reservation offer">Zarezerwuj</button></a>
+    </div>
+    <h2 class="galeria">Galeria</h2>
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <button id="prevBtn" class="lightbox-nav">&#10094;</button> <!-- ← -->
+        <img id="lightbox-img" src="">
+        <button id="nextBtn" class="lightbox-nav">&#10095;</button> <!-- → -->
+    </div>
+    <div class="galeria">
+        <img class="img-click" src="carousell/n/offer/1.jpg" alt="">
+        <img class="img-click" src="carousell/n/offer/2.jpg" alt="">
+        <img class="img-click" src="carousell/n/offer/3.jpg" alt="">
+        <img class="img-click" src="carousell/n/offer/4.jpg" alt="">
+        <img class="img-click" src="carousell/n/offer/5.jpg" alt="">
+        <img class="img-click" src="carousell/n/offer/6.jpg" alt="">
+        <img class="img-click" src="carousell/n/offer/8.jpg" alt="">
+        <img class="img-click" src="carousell/n/offer/9.jpg" alt="">
+        <img class="img-click" src="carousell/n/offer/10.jpg" alt="">
+        <img class="img-click" src="carousell/n/offer/11.jpg" alt="">
+        <img class="img-click" src="carousell/n/offer/12.jpg" alt="">
+        <img class="img-click" src="carousell/n/offer/13.jpg" alt="">
+        <img class="img-click" src="carousell/n/offer/14.jpg" alt="">
+        <img class="img-click" src="carousell/n/offer/15.jpg" alt="">
+        <img class="img-click" src="carousell/n/offer/16.jpg" alt="">
+        <img class="img-click" src="carousell/n/offer/17.jpg" alt="">
+    </div>
+    <footer><br /></footer>
+</body>
+</html>
+<script>
+    const images = document.querySelectorAll(".img-click");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const closeBtn = document.querySelector(".lightbox-close");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    let currentIndex = 0;
+
+    function showImage(index) {
+        if (index < 0) index = images.length - 1;
+        if (index >= images.length) index = 0;
+        lightboxImg.src = images[index].src;
+        currentIndex = index;
+    }
+
+    images.forEach((img, index) => {
+        img.addEventListener("click", () => {
+            lightbox.style.display = "flex";
+            showImage(index);
+        });
+    });
+
+    closeBtn.addEventListener("click", () => {
+        lightbox.style.display = "none";
+        lightboxImg.src = "";
+    });
+
+    prevBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showImage(currentIndex - 1);
+    });
+
+    nextBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showImage(currentIndex + 1);
+    });
+
+    lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) {
+            lightbox.style.display = "none";
+            lightboxImg.src = "";
+        }
+    });
+
+    // obsługa strzałek klawiatury
+    document.addEventListener("keydown", (e) => {
+        if (lightbox.style.display === "flex") {
+            if (e.key === "ArrowRight") showImage(currentIndex + 1);
+            if (e.key === "ArrowLeft") showImage(currentIndex - 1);
+            if (e.key === "Escape") {
+                lightbox.style.display = "none";
+                lightboxImg.src = "";
+            }
+        }
+    });
+</script>
